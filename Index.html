@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Occasional Treats — Order Online</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px 16px 96px;
+      font-family: Arial, sans-serif;
+      background: #eef4fb;
+      color: #26364a;
+    }
+
+    .container { max-width: 720px; margin: auto; }
+
+    .brand-logo { text-align: center; margin: 4px auto 8px; }
+    .brand-logo img {
+      display: inline-block;
+      width: min(220px, 62vw);
+      height: auto;
+      max-height: 115px;
+      object-fit: contain;
+    }
+
+    h1 { color: #173f70; margin: 0 0 4px; text-align: center; font-size: 26px; }
+    h2 { color: #173f70; font-size: 18px; margin: 0 0 10px; }
+    .subtitle { color: #64748b; margin-bottom: 16px; text-align: center; font-size: 14px; }
+
+    .card {
+      background: white;
+      padding: 18px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0000000c;
+    }
+
+    /* WHATSAPP SUPPORT BANNER */
+    .whatsapp-help-box {
+      background: #e8f5ee;
+      border: 1px solid #b7dfc8;
+      border-left: 4px solid #287a4c;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #1c4d32;
+    }
+
+    .whatsapp-btn {
+      background: #287a4c;
+      color: white;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 13px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    /* CATEGORY TABS */
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cat-tab {
+      flex: 1 1 auto;
+      background: #dceafa;
+      color: #173f70;
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      margin: 0;
+    }
+
+    .cat-tab.active {
+      background: #2463a6;
+      color: white;
+      box-shadow: 0 2px 6px rgba(36, 99, 166, 0.25);
+    }
+
+    /* MENU ITEM LIST */
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .menu-item:last-child { border-bottom: 0; padding-bottom: 4px; }
+    .menu-item:first-child { padding-top: 4px; }
+
+    .item-info { flex: 1; }
+    .item-title { font-size: 16px; font-weight: bold; color: #173f70; margin-bottom: 3px; }
+    .item-desc { font-size: 13px; color: #52647a; line-height: 1.4; margin-bottom: 4px; }
+    .item-price { font-size: 15px; font-weight: bold; color: #2463a6; }
+
+    .add-btn {
+      background: #2463a6;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      margin: 0;
+    }
+
+    /* STICKY BOTTOM CART BAR */
+    .cart-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #173f70;
+      color: white;
+      padding: 12px 16px;
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.18);
+      z-index: 50;
+      display: none;
+    }
+
+    .cart-bar-inner {
+      max-width: 720px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-bar-btn {
+      background: #287a4c;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* CHOICE MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-close {
+      background: #eef4fb;
+      color: #173f70;
+      border: 0;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    .choice-pill {
+      background: #f2f7fd;
+      border: 2px solid #cbd5e1;
+      color: #26364a;
+      border-radius: 8px;
+      padding: 11px 10px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      margin: 0;
+    }
+
+    .choice-pill.selected {
+      background: #dceafa;
+      border-color: #2463a6;
+      color: #173f70;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 18px;
+    }
+
+    .qty-step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #eef4fb;
+      color: #173f70;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .qty-step-input {
+      width: 80px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    /* CHECKOUT FORM */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 11px; border: 1px solid #cbd5e1;
+      border-radius: 7px; font-size: 15px; background: white; color: #26364a;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #93c5fd; border-color: #2463a6; }
+    textarea { min-height: 65px; }
+
+    button.primary { background: #2463a6; color: white; border: 0; border-radius: 8px; padding: 13px 18px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    button.secondary { background: #dceafa; color: #173f70; border: 0; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: bold; cursor: pointer; }
+    button.danger-sm { background: #f8dddd; color: #8b2020; border: 0; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    .cart-summary-row:last-child { border-bottom: 0; }
+
+    .review-notice-box {
+      background: #fff8e6;
+      border: 1px solid #f0d58c;
+      border-left: 4px solid #d99b24;
+      border-radius: 8px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #694908;
+    }
+
+    .invoice-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #f2f7fd;
+      border: 1px solid #d4e3f5;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .invoice-toggle-row input { width: 18px; height: 18px; margin: 0; }
+    .invoice-toggle-row label { margin: 0; cursor: pointer; font-size: 14px; }
+
+    /* CALENDAR POPUP */
+    .date-picker-wrap { position: relative; }
+    .calendar-popup {
+      display: none; position: absolute; z-index: 60; top: 100%; left: 0;
+      width: min(340px, 95vw); background: #fff; border: 1px solid #cbd5e1;
+      border-radius: 10px; padding: 12px; box-shadow: 0 8px 24px #0002;
+    }
+    .calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+    .calendar-head button { padding: 6px 10px; margin: 0; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .calendar-weekday, .calendar-day { padding: 8px 2px; text-align: center; border-radius: 6px; font-size: 13px; }
+    .calendar-weekday { font-weight: bold; color: #64748b; }
+    .calendar-day { background: #eef4fb; color: #173f70; border: 0; cursor: pointer; margin: 0; font-weight: bold; }
+    .calendar-day:disabled { background: #f1f1f1; color: #bbb; cursor: not-allowed; text-decoration: line-through; }
+    .calendar-day.selected { background: #2463a6; color: #fff; }
+
+    .muted { color: #64748b; font-size: 13px; }
+    .message { margin: 10px 0; font-weight: bold; font-size: 14px; }
+
+    #successScreen { display: none; text-align: center; padding: 28px 18px; }
+    .success-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #d9f0e3; color: #205b3b; font-size: 30px; font-weight: bold; margin-bottom: 12px;
+    }
+
+    @media (max-width: 750px) {
+      body { background: #f4f7f3; color: #26352b; }
+      h1, h2, .item-title { color: #365746; }
+      .cat-tab { background: #e6eee7; color: #355743; }
+      .cat-tab.active, .add-btn, button.primary { background: #557b65; color: white; }
+      .cart-bar { background: #365746; }
+      input, select, textarea { font-size: 16px; min-height: 46px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- LOGO & HEADER -->
+  <div class="brand-logo"><img id="brandLogoImg" alt="Occasional Treats logo" style="display:none"></div>
+  <h1>Occasional Treats</h1>
+  <div class="subtitle">Fresh platters &amp; savouries made to order</div>
+
+  <!-- WHATSAPP SUPPORT BANNER -->
+  <div id="whatsappHelpTop" class="whatsapp-help-box" style="display:none">
+    <div>
+      <strong>💬 Need help or have questions?</strong><br>
+      <span>If anything doesn't make sense, message us on WhatsApp at <strong id="waDisplayNumberTop"></strong>.</span>
+    </div>
+    <a id="waLinkTop" href="#" target="_blank" class="whatsapp-btn">Chat on WhatsApp</a>
+  </div>
+
+  <!-- VIEW 1: CLEAN MENU BROWSER -->
+  <div id="menuView">
+    <div id="categoryTabs" class="category-tabs"></div>
+
+    <div class="card">
+      <h2 id="activeCategoryTitle">Loading menu...</h2>
+      <div id="menuList">
+        <p class="muted">Please wait while we load today's menu...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: DEDICATED CHECKOUT SCREEN -->
+  <div id="checkoutView" style="display:none">
+    <button type="button" class="secondary" style="margin-bottom:14px;" onclick="backToMenu()">← Back to Menu (Add More Items)</button>
+
+    <!-- BASKET SUMMARY -->
+    <div class="card">
+      <h2>Your Order Summary</h2>
+      <div id="checkoutCartList"></div>
+      <div style="text-align:right; font-size:20px; font-weight:bold; color:#173f70; margin-top:12px; padding-top:10px; border-top:2px solid #e2e8f0;">
+        Total: <span id="checkoutTotal">R0.00</span>
+      </div>
+    </div>
+
+    <!-- COLLECTION & CONTACT DETAILS -->
+    <div class="card">
+      <h2>Collection &amp; Contact Details</h2>
+      <div class="grid">
+        <div>
+          <label>Your Name *</label>
+          <input id="customerName" placeholder="Full name">
+        </div>
+        <div>
+          <label>WhatsApp Number *</label>
+          <input id="phone" type="tel" placeholder="e.g. 082 123 4567">
+        </div>
+        <div>
+          <label>Collection Date *</label>
+          <div class="date-picker-wrap">
+            <input id="collectionDate" type="text" placeholder="Choose collection date" readonly onclick="toggleCollectionCalendar()">
+            <div id="collectionCalendar" class="calendar-popup">
+              <div class="calendar-head">
+                <button type="button" class="secondary" onclick="changeCollectionMonth(-1)">‹</button>
+                <strong id="collectionCalendarTitle"></strong>
+                <button type="button" class="secondary" onclick="changeCollectionMonth(1)">›</button>
+                <button type="button" class="secondary" onclick="toggleCollectionCalendar(false)">Close</button>
+              </div>
+              <div id="collectionCalendarDays" class="calendar-grid"></div>
+            </div>
+          </div>
+          <small class="muted">Mon–Fri: 9am–5pm | Sat: 9am–4pm | Closed Sundays</small>
+        </div>
+        <div>
+          <label>Collection Time *</label>
+          <select id="collectionTime"><option value="">Choose a collection date first</option></select>
+          <small id="slotStatusHint" class="muted"></small>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label>Special Notes (optional)</label>
+        <textarea id="notes" placeholder="Any dietary requests or special instructions..."></textarea>
+      </div>
+    </div>
+
+    <!-- TAX INVOICE -->
+    <div class="card">
+      <h2>Invoice Details</h2>
+      <div class="invoice-toggle-row" onclick="document.getElementById('invoiceToggle').click()">
+        <input type="checkbox" id="invoiceToggle" onclick="event.stopPropagation(); toggleInvoiceFields()">
+        <label for="invoiceToggle">Do you require an invoice? (Add business details if needed)</label>
+      </div>
+      <div id="invoiceFields" style="display:none; margin-top:12px;">
+        <div class="grid">
+          <div><label>Business / Company Name</label><input id="businessName" placeholder="e.g. ABC Events (Pty) Ltd"></div>
+          <div><label>VAT / Tax Number (optional)</label><input id="taxNumber" placeholder="VAT or registration number"></div>
+        </div>
+        <div style="margin-top:10px">
+          <label>Billing Address</label>
+          <textarea id="billingAddress" placeholder="Street address, suburb, city..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEW DISCLAIMER & SUBMIT -->
+    <div class="card">
+      <div class="review-notice-box">
+        <strong>⚠️ Please Note Before Submitting:</strong><br>
+        Submitting this order does <strong>not</strong> mean it is automatically approved. Our team will review kitchen availability first. Once accepted, you will receive a <strong>WhatsApp message</strong> confirming your order along with our EFT banking details.
+      </div>
+      <button type="button" class="primary" id="submitBtn" style="width:100%;" onclick="submitOrder()">
+        Submit Order for Review
+      </button>
+      <div id="formMessage" class="message"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: SUCCESS SCREEN -->
+  <div id="successScreen" class="card">
+    <div class="success-badge">✓</div>
+    <h2>Order Request Submitted!</h2>
+    <p>Reference Number: <strong id="confirmedOrderId" style="color:#2463a6; font-size:18px;"></strong></p>
+
+    <div class="review-notice-box" style="text-align:left; margin:16px 0;">
+      <strong>What happens next?</strong><br>
+      1. Our team will review your order and requested collection slot.<br>
+      2. Once accepted, we will send you a <strong>WhatsApp message</strong> with your confirmation and payment details.<br>
+      3. Please wait for our approval message before making an EFT payment.
+    </div>
+
+    <div id="whatsappHelpBottom" class="whatsapp-help-box" style="display:none; text-align:left;">
+      <div>
+        <strong>Have a question about your order?</strong><br>
+        <span>Message us on WhatsApp at <strong id="waDisplayNumberBottom"></strong>.</span>
+      </div>
+      <a id="waLinkBottom" href="#" target="_blank" class="whatsapp-btn">Chat on WhatsApp</a>
+    </div>
+
+    <button type="button" class="secondary" onclick="window.location.reload()">Place Another Order</button>
+  </div>
+
+</div>
+
+<!-- STICKY FLOATING CART BAR -->
+<div id="cartBar" class="cart-bar">
+  <div class="cart-bar-inner">
+    <div>
+      <div style="font-size:12px; opacity:0.85;"><span id="cartCount">0</span> item(s) selected</div>
+      <div style="font-size:19px; font-weight:bold;"><span id="cartTotal">R0.00</span></div>
+    </div>
+    <button type="button" class="cart-bar-btn" onclick="openCheckout()">Review &amp; Checkout →</button>
+  </div>
+</div>
+
+<!-- ONE-TAP ITEM CUSTOMIZER MODAL -->
+<div id="itemModal" class="modal-overlay" onclick="if(event.target===this)closeItemModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <h2 id="modalTitle" style="margin:0;"></h2>
+        <div id="modalPrice" style="color:#2463a6; font-weight:bold; font-size:15px; margin-top:2px;"></div>
+      </div>
+      <button type="button" class="modal-close" onclick="closeItemModal()">✕</button>
+    </div>
+
+    <p id="modalDesc" class="item-desc" style="margin-bottom:14px;"></p>
+
+    <div id="modalChoiceSection" style="display:none;">
+      <label id="modalChoiceLabel" style="font-size:14px; color:#173f70;"></label>
+      <div id="modalChoiceGrid" class="choice-grid"></div>
+    </div>
+
+    <label style="font-size:14px; color:#173f70;">Quantity:</label>
+    <div class="qty-stepper">
+      <button type="button" class="qty-step-btn" onclick="stepModalQty(-1)">−</button>
+      <input type="number" id="modalQty" class="qty-step-input" value="1" min="1" step="1" oninput="updateModalAddBtn()">
+      <button type="button" class="qty-step-btn" onclick="stepModalQty(1)">+</button>
+    </div>
+
+    <button type="button" id="modalAddBtn" class="primary" style="width:100%;" onclick="confirmAddToCart()">
+      Add to Order
+    </button>
+  </div>
+</div>
+
+<script>
+  // PASTE YOUR APPS SCRIPT WEB APP URL HERE:
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmVzuX4a5qEj4SbGkU86T_QhA7g0GfEBelBTH4TBx4EKU6-J6nl-nqRHvqM_2PQCc/exec?view=order";
+
+  let categories = [];
+  let products = [];
+  let flavours = {};
+  let platterOptions = [];
+  let platterSpecs = { smallPieces: 20, bigPieces: 48, chickenKg: 1.2 };
+  let activeCategory = null;
+  let cart = [];
+
+  let modalProduct = null;
+  let modalChoiceType = "";
+  let modalSelectedChoice = "";
+
+  let collectionCalendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  let busy = false;
+
+  function money(v) { return "R" + Number(v || 0).toFixed(2); }
+
+  function todayString() {
+    const t = new Date();
+    return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  }
+
+  function showMessage(msg, isError) {
+    const el = document.getElementById("formMessage");
+    el.textContent = msg;
+    el.style.color = isError ? "#a32626" : "#26713a";
+  }
+
+  // --- API CALL HELPER (WORKS FROM GITHUB WITHOUT CORS ERRORS) ---
+  async function callApi(action, extraData) {
+    const payload = Object.assign({ action: action }, extraData || {});
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  // --- LOAD MENU ---
+  window.onload = function() {
+    callApi("getPortalData")
+      .then(data => {
+        if (data.logoBase64) {
+          const img = document.getElementById("brandLogoImg");
+          img.src = "data:image/png;base64," + data.logoBase64;
+          img.style.display = "inline-block";
+        }
+        categories = data.categories || [];
+        products = data.products || [];
+        flavours = data.flavours || {};
+        platterOptions = data.platterOptionsList || [];
+        if (data.platterSpecs) platterSpecs = data.platterSpecs;
+
+        setupWhatsAppHelp(data.whatsappSupportNumber, data.whatsappSupportFormatted);
+        renderCategoryTabs();
+      })
+      .catch(err => {
+        document.getElementById("activeCategoryTitle").textContent = "Menu unavailable";
+        document.getElementById("menuList").textContent = "Could not load menu: " + err.message;
+      });
+  };
+
+  function setupWhatsAppHelp(displayNum, cleanWaNum) {
+    if (!displayNum) return;
+    document.getElementById("waDisplayNumberTop").textContent = displayNum;
+    document.getElementById("waDisplayNumberBottom").textContent = displayNum;
+    const url = cleanWaNum ? "https://wa.me/" + cleanWaNum : "#";
+    document.getElementById("waLinkTop").href = url;
+    document.getElementById("waLinkBottom").href = url;
+    document.getElementById("whatsappHelpTop").style.display = "flex";
+    document.getElementById("whatsappHelpBottom").style.display = "flex";
+  }
+
+  function getPlatterDescription(productName) {
+    const lower = String(productName || "").trim().toLowerCase();
+    if (lower === "big platter") {
+      return "48 pieces — Consists of 12 Samoosas, 12 Pies, 12 Pizzas + 12 of your selected 4th savoury option.";
+    }
+    if (lower === "small platter") {
+      return "20 pieces — Consists of 5 Samoosas, 5 Pies, 5 Pizzas + 5 of your selected 4th savoury option.";
+    }
+    if (lower === "chicken strip platter") {
+      return "Consists of 10 Samoosas, 10 Pies, 10 Pizzas + " + platterSpecs.chickenKg + "kg Chicken Strips (fixed composition).";
+    }
+    return "";
+  }
+
+  function renderCategoryTabs() {
+    const tabsWrap = document.getElementById("categoryTabs");
+    tabsWrap.innerHTML = "";
+    if (!categories.length) {
+      document.getElementById("activeCategoryTitle").textContent = "No categories available";
+      document.getElementById("menuList").textContent = "";
+      return;
+    }
+
+    categories.forEach((cat, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-tab" + (idx === 0 ? " active" : "");
+      btn.textContent = cat.displayName || cat.name;
+      btn.onclick = () => selectCategoryTab(cat, btn);
+      tabsWrap.appendChild(btn);
+    });
+
+    selectCategoryTab(categories[0], tabsWrap.firstChild);
+  }
+
+  function selectCategoryTab(cat, btnEl) {
+    activeCategory = cat;
+    document.querySelectorAll(".cat-tab").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    document.getElementById("activeCategoryTitle").textContent = cat.displayName || cat.name;
+
+    const list = document.getElementById("menuList");
+    list.innerHTML = "";
+    const filtered = products.filter(p => String(p.category || "").toLowerCase() === String(cat.name || "").toLowerCase());
+
+    if (!filtered.length) {
+      list.innerHTML = '<p class="muted">No items currently listed in this category.</p>';
+      return;
+    }
+
+    filtered.forEach(prod => {
+      const row = document.createElement("div");
+      row.className = "menu-item";
+
+      let desc = getPlatterDescription(prod.name);
+      if (!desc) {
+        const flKey = prod.name.toLowerCase() === "cocktail pies" ? "pies" : prod.name.trim().toLowerCase();
+        const flvs = flavours[flKey] || [];
+        if (flvs.length) desc = "Flavours: " + flvs.join(", ");
+      }
+
+      const info = document.createElement("div");
+      info.className = "item-info";
+      info.innerHTML =
+        '<div class="item-title">' + prod.name + '</div>' +
+        (desc ? '<div class="item-desc">' + desc + '</div>' : '') +
+        '<div class="item-price">' + money(prod.price) + ' each</div>';
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "add-btn";
+      btn.textContent = "+ Add";
+      btn.onclick = () => openItemModal(prod);
+
+      row.append(info, btn);
+      list.appendChild(row);
+    });
+  }
+
+  // --- CHOICE MODAL ---
+  function openItemModal(prod) {
+    modalProduct = prod;
+    modalChoiceType = "";
+    modalSelectedChoice = "";
+
+    document.getElementById("modalTitle").textContent = prod.name;
+    document.getElementById("modalPrice").textContent = money(prod.price) + " each";
+    document.getElementById("modalDesc").textContent = getPlatterDescription(prod.name) || "";
+    document.getElementById("modalQty").value = 1;
+
+    const choiceSec = document.getElementById("modalChoiceSection");
+    const choiceGrid = document.getElementById("modalChoiceGrid");
+    const choiceLabel = document.getElementById("modalChoiceLabel");
+    choiceGrid.innerHTML = "";
+
+    const isMultiPlatter = String(prod.category || "").toLowerCase() === "platter" &&
+                           prod.name.toLowerCase() !== "chicken strip platter";
+    const flKey = prod.name.toLowerCase() === "cocktail pies" ? "pies" : prod.name.trim().toLowerCase();
+    const flvs = flavours[flKey] || [];
+
+    if (isMultiPlatter) {
+      const opts = platterOptions.filter(o => o.platter.trim().toLowerCase() === prod.name.trim().toLowerCase());
+      if (opts.length) {
+        modalChoiceType = "fourth";
+        choiceLabel.textContent = "Step 1: Tap your 4th savoury option *";
+        choiceSec.style.display = "block";
+        opts.forEach((o, i) => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "choice-pill" + (i === 0 ? " selected" : "");
+          pill.textContent = o.option;
+          if (i === 0) modalSelectedChoice = o.option;
+          pill.onclick = () => selectModalPill(pill, o.option);
+          choiceGrid.appendChild(pill);
+        });
+      } else {
+        choiceSec.style.display = "none";
+      }
+    } else if (flvs.length) {
+      modalChoiceType = "flavour";
+      choiceLabel.textContent = "Step 1: Tap your flavour *";
+      choiceSec.style.display = "block";
+      flvs.forEach((f, i) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "choice-pill" + (i === 0 ? " selected" : "");
+        pill.textContent = f;
+        if (i === 0) modalSelectedChoice = f;
+        pill.onclick = () => selectModalPill(pill, f);
+        choiceGrid.appendChild(pill);
+      });
+    } else {
+      choiceSec.style.display = "none";
+    }
+
+    updateModalAddBtn();
+    document.getElementById("itemModal").style.display = "flex";
+  }
+
+  function selectModalPill(btnEl, val) {
+    modalSelectedChoice = val;
+    document.querySelectorAll("#modalChoiceGrid .choice-pill").forEach(p => p.classList.remove("selected"));
+    btnEl.classList.add("selected");
+  }
+
+  function stepModalQty(delta) {
+    const inp = document.getElementById("modalQty");
+    let v = parseInt(inp.value, 10) || 1;
+    v = Math.max(1, v + delta);
+    inp.value = v;
+    updateModalAddBtn();
+  }
+
+  function updateModalAddBtn() {
+    if (!modalProduct) return;
+    const qty = Math.max(1, parseInt(document.getElementById("modalQty").value, 10) || 1);
+    document.getElementById("modalAddBtn").textContent =
+      "Add " + qty + " to Order — " + money(Number(modalProduct.price) * qty);
+  }
+
+  function closeItemModal() {
+    document.getElementById("itemModal").style.display = "none";
+    modalProduct = null;
+  }
+
+  function confirmAddToCart() {
+    if (!modalProduct) return;
+    const qty = parseInt(document.getElementById("modalQty").value, 10);
+    if (!Number.isInteger(qty) || qty <= 0) {
+      alert("Please enter a valid quantity of at least 1.");
+      return;
+    }
+
+    const existing = cart.find(it =>
+      it.productId === modalProduct.id &&
+      it.choiceType === modalChoiceType &&
+      it.choiceValue === modalSelectedChoice
+    );
+
+    if (existing) {
+      existing.quantity += qty;
+      existing.lineTotal = existing.quantity * existing.unitPrice;
+    } else {
+      cart.push({
+        productId: modalProduct.id,
+        productName: modalProduct.name,
+        unitPrice: Number(modalProduct.price),
+        quantity: qty,
+        lineTotal: Number(modalProduct.price) * qty,
+        choiceType: modalChoiceType,
+        choiceValue: modalSelectedChoice
+      });
+    }
+
+    closeItemModal();
+    updateCartBar();
+  }
+
+  function updateCartBar() {
+    const bar = document.getElementById("cartBar");
+    const menuVisible = document.getElementById("menuView").style.display !== "none";
+    if (cart.length > 0 && menuVisible) {
+      const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+      const totalAmt = cart.reduce((s, i) => s + i.lineTotal, 0);
+      document.getElementById("cartCount").textContent = totalItems;
+      document.getElementById("cartTotal").textContent = money(totalAmt);
+      bar.style.display = "block";
+    } else {
+      bar.style.display = "none";
+    }
+  }
+
+  // --- CHECKOUT VIEW ---
+  function openCheckout() {
+    document.getElementById("menuView").style.display = "none";
+    document.getElementById("cartBar").style.display = "none";
+    document.getElementById("checkoutView").style.display = "block";
+    renderCheckoutCart();
+    if (document.getElementById("collectionDate").value) {
+      refreshAvailableTimeSlots();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function backToMenu() {
+    document.getElementById("checkoutView").style.display = "none";
+    document.getElementById("menuView").style.display = "block";
+    updateCartBar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderCheckoutCart() {
+    const list = document.getElementById("checkoutCartList");
+    list.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((it, idx) => {
+      total += it.lineTotal;
+      const choiceText = it.choiceType === "fourth"
+        ? "4th Savoury: " + it.choiceValue
+        : (it.choiceType === "flavour" ? "Flavour: " + it.choiceValue : "");
+
+      const row = document.createElement("div");
+      row.className = "cart-summary-row";
+      row.innerHTML =
+        '<div>' +
+          '<strong>' + it.quantity + ' × ' + it.productName + '</strong>' +
+          (choiceText ? '<div class="muted">' + choiceText + '</div>' : '') +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;">' +
+          '<strong>' + money(it.lineTotal) + '</strong>' +
+          '<button type="button" class="danger-sm" onclick="removeCartItem(' + idx + ')">Remove</button>' +
+        '</div>';
+      list.appendChild(row);
+    });
+
+    document.getElementById("checkoutTotal").textContent = money(total);
+  }
+
+  function removeCartItem(idx) {
+    cart.splice(idx, 1);
+    if (!cart.length) {
+      backToMenu();
+    } else {
+      renderCheckoutCart();
+      refreshAvailableTimeSlots();
+    }
+  }
+
+  function buildPayloadItems() {
+    return cart.map(it => {
+      const obj = {
+        productId: it.productId,
+        quantity: it.quantity,
+        platterChoices: [],
+        platterOptionQuantities: {},
+        flavourQuantities: {}
+      };
+      if (it.choiceType === "fourth" && it.choiceValue) {
+        obj.platterOptionQuantities[it.choiceValue] = it.quantity;
+      } else if (it.choiceType === "flavour" && it.choiceValue) {
+        obj.flavourQuantities[it.choiceValue] = it.quantity;
+      }
+      return obj;
+    });
+  }
+
+  // --- CALENDAR & TIMESLOT CAPACITY CHECK ---
+  function toggleCollectionCalendar(forceOpen) {
+    const panel = document.getElementById("collectionCalendar");
+    const open = forceOpen === true || (forceOpen !== false && panel.style.display !== "block");
+    if (open) {
+      const cur = document.getElementById("collectionDate").value;
+      if (cur) { const p = cur.split("-").map(Number); collectionCalendarMonth = new Date(p[0], p[1] - 1, 1); }
+      panel.style.display = "block";
+      renderCollectionCalendar();
+    } else panel.style.display = "none";
+  }
+
+  function changeCollectionMonth(delta) {
+    collectionCalendarMonth = new Date(collectionCalendarMonth.getFullYear(), collectionCalendarMonth.getMonth() + delta, 1);
+    renderCollectionCalendar();
+  }
+
+  function renderCollectionCalendar() {
+    const title = document.getElementById("collectionCalendarTitle"), grid = document.getElementById("collectionCalendarDays");
+    title.textContent = collectionCalendarMonth.toLocaleDateString("en-ZA", { month: "long", year: "numeric" });
+    grid.innerHTML = "";
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(d => {
+      const el = document.createElement("div"); el.className = "calendar-weekday"; el.textContent = d; grid.appendChild(el);
+    });
+    const year = collectionCalendarMonth.getFullYear(), month = collectionCalendarMonth.getMonth();
+    const first = new Date(year, month, 1).getDay(), last = new Date(year, month + 1, 0).getDate();
+    for (let i = 0; i < first; i++) grid.appendChild(document.createElement("div"));
+    const selected = document.getElementById("collectionDate").value, today = todayString();
+
+    for (let day = 1; day <= last; day++) {
+      const date = new Date(year, month, day);
+      const val = year + "-" + String(month + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "calendar-day"; btn.textContent = day;
+      if (val < today || date.getDay() === 0) btn.disabled = true;
+      else {
+        if (val === selected) btn.classList.add("selected");
+        btn.onclick = () => {
+          document.getElementById("collectionDate").value = val;
+          toggleCollectionCalendar(false);
+          refreshAvailableTimeSlots();
+        };
+      }
+      grid.appendChild(btn);
+    }
+  }
+
+  function refreshAvailableTimeSlots() {
+    const dateVal = document.getElementById("collectionDate").value;
+    const select = document.getElementById("collectionTime");
+    const hint = document.getElementById("slotStatusHint");
+    if (!dateVal) return;
+
+    const prevTime = select.value;
+    select.innerHTML = '<option value="">Checking available slots...</option>';
+    hint.textContent = "Checking kitchen availability...";
+
+    callApi("getTimeSlots", { date: dateVal, items: buildPayloadItems() })
+      .then(slots => {
+        select.innerHTML = '<option value="">Choose a collection time</option>';
+        let fullCount = 0;
+        (slots || []).forEach(s => {
+          const opt = document.createElement("option");
+          opt.value = s.value;
+          opt.textContent = s.label + (s.available ? "" : " (Slot Full)");
+          if (!s.available) { opt.disabled = true; fullCount++; }
+          select.appendChild(opt);
+        });
+        if (prevTime && [...select.options].some(o => o.value === prevTime && !o.disabled)) {
+          select.value = prevTime;
+        }
+        hint.textContent = fullCount > 0
+          ? "Some slots are full based on kitchen limits. Need a full slot? Message us on WhatsApp."
+          : "";
+      })
+      .catch(err => {
+        select.innerHTML = '<option value="">Could not load times</option>';
+        hint.textContent = err.message;
+      });
+  }
+
+  function toggleInvoiceFields() {
+    const chk = document.getElementById("invoiceToggle").checked;
+    document.getElementById("invoiceFields").style.display = chk ? "block" : "none";
+  }
+
+  // --- SUBMIT ORDER ---
+  function submitOrder() {
+    if (busy) return;
+    if (!cart.length) { showMessage("Please add at least one item to your order.", true); return; }
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const date = document.getElementById("collectionDate").value;
+    const time = document.getElementById("collectionTime").value;
+
+    if (!name || !phone || !date || !time) {
+      showMessage("Please enter your name, WhatsApp number, collection date, and collection time.", true);
+      return;
+    }
+
+    const payload = {
+      customerName: name,
+      phone: phone,
+      collectionDate: date,
+      collectionTime: time,
+      notes: document.getElementById("notes").value.trim(),
+      items: buildPayloadItems(),
+      needsInvoice: document.getElementById("invoiceToggle").checked,
+      businessName: document.getElementById("businessName").value.trim(),
+      taxNumber: document.getElementById("taxNumber").value.trim(),
+      billingAddress: document.getElementById("billingAddress").value.trim()
+    };
+
+    busy = true;
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true; btn.textContent = "Submitting Order...";
+    showMessage("Checking availability and submitting order...", false);
+
+    callApi("submitCustomerOrder", { payload: payload })
+      .then(res => {
+        busy = false;
+        if (res.error) throw new Error(res.error);
+        document.getElementById("checkoutView").style.display = "none";
+        document.getElementById("confirmedOrderId").textContent = res.orderId;
+        document.getElementById("successScreen").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      })
+      .catch(err => {
+        busy = false; btn.disabled = false; btn.textContent = "Submit Order for Review";
+        showMessage(err.message || "Could not submit order.", true);
+      });
+  }
+</script>
+</body>
+</html>
